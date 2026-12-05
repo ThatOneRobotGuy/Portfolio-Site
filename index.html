@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damian Mikhail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="page">
+<div class="wrap">
+
+<header class="site-header">
+<a class="home-link" href="index.html" aria-label="Home">DM</a>
+<nav class="site-nav" aria-label="Links">
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="https://github.com/ThatOneRobotGuy">GitHub</a>
+<a href="#">LinkedIn</a>
+<a href="assets/Damian_Mikhail_Resume.pdf">Resume (PDF)</a>
+</nav>
+</header>
+
+<section class="intro">
+<div class="placeholder photo">Photo</div>
+<div class="intro-text">
+<h1>Damian Mikhail</h1>
+<p class="role">Data analyst in Waterloo, ON.</p>
+<p class="bio">I studied Honours Statistics at the University of Waterloo (2025), then spent a year as President and Board Chair of the Waterloo Undergraduate Student Association.</p>
+</div>
+</section>
+
+<section class="projects" id="projects" aria-label="Projects">
+
+<article class="project">
+<div class="project-body project-body--wide">
+<h3>Which telecom customers are most likely to leave, and why?</h3>
+<p class="figure-line">51% of churners reached by targeting the top 20% of customers by risk</p>
+<p>I ranked 7,043 customers by churn risk, comparing logistic regression, random forest and XGBoost under 5-fold cross-validation. Tuned XGBoost reached ROC-AUC 0.845, and contract type, tenure and internet service turned out to drive most of the risk. Targeting the riskiest 20% reaches 2.55 times as many churners as a random 20%.</p>
+</div>
+<div class="placeholder placeholder--16x7">Screenshot: churn drivers (SHAP), full width</div>
+<div class="project-meta">
+<span class="tools">Built with Python, scikit-learn, XGBoost and SHAP</span>
+<span class="project-links"><a href="projects/churn.html">Case study</a><a href="https://github.com/ThatOneRobotGuy/Predicting-TelCo-Customer-Churn">Code</a></span>
+</div>
+</article>
+
+<article class="project project--split">
+<div class="project-body">
+<h3>Do this marketplace's customers ever come back?</h3>
+<p class="figure-line">3.12% of customers ever place a second order</p>
+<p>I analyzed 99K+ orders from 96K customers of a Brazilian marketplace in PostgreSQL, using CTEs, window functions and monthly cohorts to look at revenue, retention, products and delivery. Almost nobody returns, so the business depends on a steady flow of new customers and on a small group of big spenders.</p>
+<div class="project-meta">
+<span class="tools">Built with SQL in PostgreSQL</span>
+<span class="project-links"><a href="#">Case study</a><a href="https://github.com/ThatOneRobotGuy/E-Commerce-SQL-Product-Analysis">Code</a></span>
+</div>
+</div>
+<table class="facts">
+<caption>Other findings, 2016 to 2018</caption>
+<tbody>
+<tr><th scope="row">Revenue from the top 10% of customers</th><td>38.5%</td></tr>
+<tr><th scope="row">Revenue from the top 20%</th><td>53.8%</td></tr>
+<tr><th scope="row">Share of each month’s customers who are new</th><td>≈96%</td></tr>
+<tr><th scope="row">Average lifetime value vs. average order</th><td>$166.59 vs. $160.99</td></tr>
+<tr><th scope="row">Orders delivered after the estimated date</th><td>7.87%</td></tr>
+<tr><th scope="row">Average review score</th><td>4.09 / 5</td></tr>
+</tbody>
+</table>
+</article>
+
+<article class="project project--split">
+<div class="project-body">
+<h3>Customer and revenue dashboard</h3>
+<p>A two-page Power BI report built on the SQL views from the project above. The first page covers revenue trends and how concentrated revenue is by customer decile; the second shows cohort retention as a heatmap. Slicers for customer decile, state and date range filter every visual.</p>
+<p>The retention page shows both the median (39 days) and the mean (88 days) wait for a second order, because a long tail of slow returners makes the mean alone misleading.</p>
+<div class="project-meta">
+<span class="tools">Built with Power BI, DAX and PostgreSQL views</span>
+<span class="project-links"><a href="#">Case study</a><a href="https://github.com/ThatOneRobotGuy/Customer-Retention-Dashboard">Code</a></span>
+</div>
+</div>
+<div class="placeholder placeholder--4x3">Screenshot: cohort retention heatmap</div>
+</article>
+</section>
+
+<section class="about" id="about">
+<h2>About</h2>
+<p>From May 2025 to April 2026 I was President and Board Chair of the Waterloo Undergraduate Student Association, an organization with a $7M+ operating budget and 70+ full-time staff. Most of the job was turning numbers and options into decisions a board could make. I want to do that work with data.</p>
+</section>
+
+<footer class="site-footer">
+<a href="#">[YOUR EMAIL]</a>
+<span>Last updated December 2026</span>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

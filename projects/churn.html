@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which telecom customers are most likely to leave, and why? | Damian Mikhail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div class="page page--case">
+<div class="wrap">
+
+<header class="site-header">
+<a class="home-link" href="../index.html" aria-label="Home">DM</a>
+<nav class="site-nav" aria-label="Links">
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#about">About</a>
+<a href="https://github.com/ThatOneRobotGuy">GitHub</a>
+<a href="#">LinkedIn</a>
+<a href="../assets/Damian_Mikhail_Resume.pdf">Resume (PDF)</a>
+</nav>
+</header>
+
+<div class="case-head">
+<a class="back" href="../index.html">← All projects</a>
+<h1>Which telecom customers are most likely to leave, and why?</h1>
+<p class="stack">Python, pandas, scikit-learn, XGBoost, SHAP · <a href="https://github.com/ThatOneRobotGuy/Predicting-TelCo-Customer-Churn">Code and notebooks on GitHub</a></p>
+</div>
+
+<section class="summary">
+<p class="figure-line">51% of churners reached by contacting the top 20% of customers by predicted risk</p>
+<p>A tuned XGBoost model ranks customers by churn risk with ROC-AUC 0.845. Contacting the riskiest 20% reaches 2.55 times as many churners as contacting a random 20%. Month-to-month contracts, short tenure and fibre-optic internet are the strongest signs a customer will leave.</p>
+</section>
+
+<section class="section-narrow">
+<h2>The data</h2>
+<p>The public Telco Customer Churn dataset from Kaggle: 7,043 customers, one row each, with 21 columns covering contract, tenure, services, charges and a yes/no churn flag.</p>
+<p>Cleaning was mostly type fixes. The 11 blank total-charges values all belonged to customers with zero months of tenure, so they were set to 0 rather than dropped. Before modelling I explored churn by contract, service and payment method, checked associations between categorical features with Cramér's V, and fit a Kaplan-Meier survival curve on tenure.</p>
+</section>
+
+<section class="section">
+<div class="text">
+<h2>Choosing a model</h2>
+<p>I compared three models with stratified 5-fold cross-validation, inside a scikit-learn Pipeline so every model saw the same preprocessing without leakage. XGBoost was tuned with a grid search and early stopping, which lifted it from 0.822 to 0.845 ROC-AUC.</p>
+</div>
+<div class="table-scroll">
+<table class="data-table data-table--wide">
+<caption>Cross-validated scores, mean ± standard deviation</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">Average precision</th><th scope="col">F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">Logistic regression</th><td>0.842 ± 0.013</td><td>0.653 ± 0.015</td><td><strong>0.594 ± 0.029</strong></td></tr>
+<tr><th scope="row">Random forest</th><td>0.823 ± 0.009</td><td>0.618 ± 0.023</td><td>0.549 ± 0.033</td></tr>
+<tr><th scope="row">XGBoost (tuned)</th><td><strong>0.845 ± 0.009</strong></td><td><strong>0.660 ± 0.011</strong></td><td>0.557 ± 0.023</td></tr>
+</tbody>
+</table>
+</div>
+<p class="after">XGBoost won on the two ranking metrics, which is what this use case needs. F1 depends on a single yes/no cut-off, and the point here is to rank customers. Logistic regression is within one standard deviation, so it is the better choice if interpretability matters more than a small gain in ranking.</p>
+</section>
+
+<section class="section">
+<div class="text">
+<h2>What drives churn</h2>
+<p>SHAP values show how much each feature raised or lowered each customer's predicted risk. I summed the one-hot columns back into their original features, so contract type is ranked as one feature rather than three.</p>
+</div>
+<figure>
+<div class="placeholder placeholder--16x9">Screenshot: grouped SHAP feature importance</div>
+<figcaption>Contract type, tenure and internet service carry most of the model's signal.</figcaption>
+</figure>
+<ul class="bullets">
+<li>Month-to-month customers churn far more than one- or two-year customers, and the tenure effect is strongest on those plans.</li>
+<li>Churn falls steadily the longer someone has been a customer.</li>
+<li>Fibre-optic customers churn much more than DSL or no-internet customers, even though fibre is the premium product. Higher monthly charges also raise risk.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="text">
+<h2>Who to contact</h2>
+<p>Ranking customers on the held-out test set shows how many churners each outreach size would reach.</p>
+</div>
+<div class="table-scroll">
+<table class="data-table data-table--narrow">
+<thead><tr><th scope="col">Customers contacted</th><th scope="col">Churners reached</th><th scope="col">Lift over random</th><th scope="col">Precision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Top 10%</th><td>29.3%</td><td>2.94x</td><td>0.778</td></tr>
+<tr><th scope="row">Top 20%</th><td><strong>51.0%</strong></td><td><strong>2.55x</strong></td><td>0.676</td></tr>
+<tr><th scope="row">Top 30%</th><td>67.9%</td><td>2.26x</td><td>0.600</td></tr>
+<tr><th scope="row">Top 40%</th><td>79.9%</td><td>2.00x</td><td>0.530</td></tr>
+</tbody>
+</table>
+</div>
+<p class="after">Based on the drivers, I'd test incentives to move high-risk month-to-month customers onto longer contracts, and look into why fibre customers leave at such a high rate.</p>
+</section>
+
+<section class="section-narrow">
+<h2>Limitations</h2>
+<ul class="bullets">
+<li>The data has no cost or revenue per customer, so the table above says how many churners each cut-off reaches, not what a campaign would save.</li>
+<li>The drivers are associations, not causes. Any retention offer would need testing against a held-out control group.</li>
+<li>The next modelling step is logistic regression with interaction terms, given how close it already is to XGBoost.</li>
+</ul>
+</section>
+
+<footer class="site-footer">
+<a href="../index.html">← All projects</a>
+<a href="#">[YOUR EMAIL]</a>
+<span>Last updated December 2026</span>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
