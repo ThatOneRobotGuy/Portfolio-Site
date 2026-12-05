@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer and revenue dashboard | Damian Mikhail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div class="page page--case">
+<div class="wrap">
+
+<header class="site-header">
+<a class="home-link" href="../index.html" aria-label="Home">DM</a>
+<nav class="site-nav" aria-label="Links">
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#about">About</a>
+<a href="https://github.com/ThatOneRobotGuy">GitHub</a>
+<a href="#">LinkedIn</a>
+<a href="../assets/Damian_Mikhail_Resume.pdf">Resume (PDF)</a>
+</nav>
+</header>
+
+<div class="case-head">
+<a class="back" href="../index.html">← All projects</a>
+<h1>Customer and revenue dashboard</h1>
+<p class="stack">Power BI, DAX, PostgreSQL views · <a href="https://github.com/ThatOneRobotGuy/Customer-Retention-Dashboard">Report and SQL on GitHub</a></p>
+</div>
+
+<section class="summary">
+<p>A two-page Power BI report on the Olist Brazilian e-commerce dataset: 99K+ orders, 96K customers and $16.0M in revenue. It extends my <a href="olist-sql.html">SQL analysis</a> of the same data from static query results into a report that can be filtered by customer decile, state and date range.</p>
+</section>
+
+<section class="section">
+<div class="text">
+<h2>Page 1: Revenue overview</h2>
+<p>The first page covers the headline numbers and how revenue moves over time.</p>
+</div>
+<figure>
+<div class="placeholder placeholder--16x9">Screenshot: revenue overview page</div>
+<figcaption>Revenue overview, with KPI cards, daily trends and revenue by customer decile.</figcaption>
+</figure>
+<ul class="bullets">
+<li>KPI cards for total revenue, unique customers, total orders and repeat-purchase rate.</li>
+<li>Daily revenue and order trends. The November 2017 spike is driven by unusually high order volume, most likely Black Friday, and it is called out on the chart so it is not mistaken for growth.</li>
+<li>Revenue concentration by lifetime-value decile: the top 10% of customers generate 38.5% of revenue.</li>
+<li>Slicers for customer decile, customer state and date range filter every visual on the page.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="text">
+<h2>Page 2: Retention and cohorts</h2>
+<p>The second page shows how few customers come back, and how long the ones who do take.</p>
+</div>
+<figure>
+<div class="placeholder placeholder--16x9">Screenshot: retention and cohort page</div>
+<figcaption>Cohort retention heatmap: first-purchase month by months since first purchase.</figcaption>
+</figure>
+<ul class="bullets">
+<li>A cohort retention heatmap, with first-purchase month in the rows and months since first purchase in the columns.</li>
+<li>A retention curve. Retention collapses after the first month, and most cohorts see under 0.5% of customers return in any later month.</li>
+<li>Purchase frequency: the vast majority of customers order exactly once (repeat-purchase rate 3.12%).</li>
+<li>Days to second purchase: median 39 days, mean 88 days. A long tail of slow returners pulls the mean well above the typical case, which is why both are shown.</li>
+</ul>
+</section>
+
+<section class="section-narrow">
+<h2>How it's built</h2>
+<p>The processing happens in PostgreSQL views, so the logic is reusable and can be checked outside Power BI. Power BI handles the model, slicers and cross-filtering.</p>
+<ul class="bullets">
+<li>orders_enriched: one row per order payment, with customer, state, delivery days, a late flag and the order number for that customer.</li>
+<li>customer_summary: one row per customer, with first purchase, orders, revenue, average order value, lifetime-value decile, repeat flag and days to second purchase.</li>
+<li>cohort_table: cohort month by months since first purchase, with active customers and retention rate.</li>
+</ul>
+<p>The Power BI model uses orders_enriched, customer_summary, cohort_table, a date table (Dim_Date) and geolocation. A DAX measure controls the heatmap colouring so that month 0, which is always 100%, does not wash out the differences between later months.</p>
+</section>
+
+<section class="section-narrow">
+<h2>Limitations</h2>
+<ul class="bullets">
+<li>The November 2017 spike is attributed to Black Friday because order volume rose sharply that month. I have not confirmed the cause.</li>
+<li>The report shows how little customers return, not why. It is built on one public dataset covering 2016 to 2018.</li>
+<li>The report reads from PostgreSQL views, so refreshing it means loading the Olist tables and creating the views first. The steps are in the repository.</li>
+</ul>
+</section>
+
+<footer class="site-footer">
+<a href="../index.html">← All projects</a>
+<a href="#">[YOUR EMAIL]</a>
+<span>Last updated December 2026</span>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
