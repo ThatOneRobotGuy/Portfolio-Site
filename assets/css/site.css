@@ -69,10 +69,10 @@ h1, h2, h3, p, ul, figure { margin: 0; }
 .intro {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 32px;
 }
-.intro .photo { width: 148px; height: 148px; flex: 0 0 148px; }
+.intro .photo { width: 184px; height: 184px; flex: 0 0 184px; object-fit: cover; display: block; }
 .intro-text {
   flex: 1 1 420px;
   min-width: 0;
