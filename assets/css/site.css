@@ -209,3 +209,7 @@ h1, h2, h3, p, ul, figure { margin: 0; }
   gap: 6px;
 }
 .section .bullets { max-width: 720px; }
+
+/* Screenshots */
+.shot { display: block; width: 100%; height: auto; border: 1px solid #e4e4e4; }
+.shot--chart { max-width: 720px; }
