@@ -152,10 +152,18 @@ h1, h2, h3, p, ul, figure { margin: 0; }
 /* Home: about */
 .about {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 40px;
+  grid-template-columns: 1fr;
+  gap: 20px;
   padding-top: 40px;
   border-top: 1px solid #1b1b1b;
+}
+.about p { max-width: 720px; }
+@media (min-width: 800px) {
+  .about {
+    grid-template-columns: 240px minmax(0, 720px);
+    column-gap: 40px;
+  }
+  .about h2 { grid-row: 1 / span 2; }
 }
 .about h2, .section h2, .section-narrow h2 {
   font-family: Newsreader, Georgia, serif;
